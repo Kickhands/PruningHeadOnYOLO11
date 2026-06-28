@@ -64,6 +64,9 @@ Pada bagian akhir saat arsitektur model ditampilkan, perhatikan nilai input pada
 * Apabila Detection Head masih menggunakan output dari blok **16, 19, dan 22**, berarti file konfigurasi bawaan masih digunakan.
 * Apabila nilai tersebut berubah (tidak lagi **16, 19, dan 22**), maka modifikasi yang dilakukan telah berhasil diterapkan dan file konfigurasi yang telah dimodifikasi sudah digunakan.
 
+Dan Untuk lokasi data dapat dilihat pada link dibawah
+https://app.roboflow.com/kickhands/detectionmotorcycle-0hskx/2
+
 ## Saran Penggunaan Environment
 
 Untuk mempermudah pengelolaan proyek, disarankan membuat **environment Python** yang berbeda untuk setiap metode modifikasi (DHM, DHL, dan DHS). Dengan demikian, setiap metode memiliki library dan konfigurasi tersendiri sehingga tidak saling menimpa file **`yolo11.yaml`** yang telah dimodifikasi.
