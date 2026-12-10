@@ -1,0 +1,39 @@
+# Hyperparameters found with `python -m headprune.tune`
+# (Ultralytics genetic tuner: yolo11n.pt, 100 iterations x 10 epochs, optimizer=Adam).
+# These are the exact values used to train every model in the thesis
+# (baseline, DHS, DHM, DHL and the YOLOv8/9/10/12/26 comparisons).
+#
+# After you run the tuner yourself, replace these values with the contents of
+# runs/tune/<name>/best_hyperparameters.yaml.
+
+# Optimizer
+lr0: 0.00159
+lrf: 0.01245
+momentum: 0.80911
+weight_decay: 0.00049
+warmup_epochs: 2.43587
+warmup_momentum: 0.60189
+
+# Loss gains
+box: 12.55479
+cls: 0.7605
+cls_pw: 0.00242
+dfl: 1.34418
+
+# Augmentation
+hsv_h: 0.01598
+hsv_s: 0.67056
+hsv_v: 0.21343
+degrees: 0.00239
+translate: 0.13007
+scale: 0.45649
+shear: 0.00038
+perspective: 0.0001
+flipud: 0.00247
+fliplr: 0.38083
+bgr: 0.01936
+mosaic: 0.88254
+mixup: 0.01033
+cutmix: 0.00216
+copy_paste: 0.00368
+close_mosaic: 6

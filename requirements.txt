@@ -1,0 +1,9 @@
+# Install PyTorch with CUDA first, matching your GPU driver, see https://pytorch.org
+# (the thesis runs used torch 2.7.1 + CUDA 11.8), then:
+#   pip install -r requirements.txt
+
+# The thesis was run with Ultralytics 8.4.41 - 8.4.66. Newer 8.4.x releases
+# accept the same hyperparameter names (e.g. cls_pw) used in configs/hyp/tuned.yaml.
+ultralytics>=8.4.41,<8.5
+roboflow
+pyyaml

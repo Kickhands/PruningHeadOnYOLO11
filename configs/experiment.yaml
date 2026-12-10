@@ -1,0 +1,69 @@
+# Single place for every path and setting used by the headprune commands.
+# Relative paths are resolved from the repository root, so the commands work
+# from any machine without editing code.
+
+runs_dir: runs # all outputs (train, tune, eval, video) go under this folder
+
+dataset:
+  # data.yaml of a YOLO-format dataset. `python -m headprune.download` puts the
+  # Roboflow export in this file's folder.
+  data_yaml: datasets/DetectionMotorcycle-2/data.yaml
+  roboflow:
+    workspace: kickhands
+    project: detectionmotorcycle-0hskx
+    version: 2
+    format: yolov11
+  # The API key is read from the ROBOFLOW_API_KEY environment variable,
+  # never from this file.
+
+train:
+  hyp: configs/hyp/tuned.yaml # tuned hyperparameters, passed to model.train()
+  epochs: 100
+  imgsz: 640
+  batch: 16 # lower it (e.g. 8, 4, 2) if the x models run out of GPU memory
+  workers: 0 # 0 is the safe value on Windows
+  device: 0 # GPU index, or "cpu"
+  seed: 0
+  # "auto" reproduces the thesis runs. Note: with "auto", Ultralytics picks the
+  # optimizer itself and ignores lr0 and momentum from the hyp file. Set it to
+  # "AdamW" (or "SGD", ...) to use the tuned lr0/momentum.
+  optimizer: auto
+
+tune:
+  model: yolo11n.pt
+  iterations: 100
+  epochs: 10
+  batch: 16
+  optimizer: Adam
+
+evaluate:
+  split: test
+  conf: 0.25 # confidence threshold for the per-image counting RMSE
+  # Trained weights to compare: display name -> path to best.pt.
+  # These are the default output locations of `python -m headprune.train`.
+  models:
+    DHS: runs/train/yolo11x-dhs/weights/best.pt
+    DHM: runs/train/yolo11x-dhm/weights/best.pt
+    DHL: runs/train/yolo11x-dhl/weights/best.pt
+    Baseline: runs/train/yolo11x-baseline/weights/best.pt
+    # YOLOv8x: runs/train/yolov8x/weights/best.pt
+    # YOLOv9e: runs/train/yolov9e/weights/best.pt
+    # YOLOv10x: runs/train/yolov10x/weights/best.pt
+    # YOLO12x: runs/train/yolo12x/weights/best.pt
+    # YOLO26x: runs/train/yolo26x/weights/best.pt
+
+video:
+  sources:
+    - videos/Video1.mp4
+    - videos/Video2.mp4
+    - videos/Video3.mp4
+  tracker: bytetrack.yaml
+  conf: 0.25
+  iou: 0.45
+  classes: [0] # class ids to track (0 = Motorcycle)
+  frame_skip: 2 # process every 2nd frame
+  resize: [800, 600] # frames are resized to this (width, height) before tracking
+  line_y_ratio: 0.80 # counting line position, as a fraction of frame height
+  save_video: true
+  # Uses evaluate.models unless you list models here.
+  models: {}

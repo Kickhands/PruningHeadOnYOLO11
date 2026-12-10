@@ -1,0 +1,17 @@
+# Outputs and downloads
+runs/
+datasets/
+videos/
+*.pt
+*.onnx
+*.engine
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.ipynb_checkpoints/
+
+# Secrets
+.env
